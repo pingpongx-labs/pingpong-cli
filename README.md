@@ -6,7 +6,7 @@ Query PingPong account data from the terminal, scripts, and AI agents.
 - Discover MCP tools, inspect schemas, and preview requests.
 - Sign in with DPoP-bound OAuth and inspect locally stored identity with `auth whoami`.
 
-Current tools are read-only. The CLI defaults to demo (sandbox); use `--env production` for production.
+Current tools are read-only. For the unified entry, keep the CLI connected to production MCP (`--env production`) and choose sandbox or production business data in the browser authorization page. Direct demo access remains supported, but do not use it to start the cross-environment flow.
 
 ## Install
 
@@ -19,22 +19,15 @@ pingpong --help
 
 ## Quickstart
 
-Sign in to the default demo endpoint:
+Sign in through production MCP and choose the business environment in the browser authorization page:
 
 ```sh
-pingpong --env demo auth login
-pingpong --env demo auth whoami
-pingpong --env demo balances list --page_no 1 --page_size 1
-```
-
-If your administrator provides a different sandbox endpoint, export `PLATFORM_MCP_DEMO_URL` before signing in.
-
-Configure and sign in to production separately:
-
-```sh
-export PLATFORM_MCP_PRODUCTION_URL=https://mcp.pingpongx.com/mcp
 pingpong --env production auth login
+pingpong --env production auth whoami
+pingpong --env production balances list --page_no 1 --page_size 1
 ```
+
+`--env production` selects the MCP/OAuth entry; sandbox/production on the browser page selects the business authorization environment. Use `--env demo` only for isolated direct-demo troubleshooting, not for the unified environment-selection flow.
 
 `whoami` displays local token claims only: it does not verify signatures or remote authorization, and does not print tokens. CLI sign-in is separate from direct MCP connections in Codex, ChatGPT, or other clients.
 

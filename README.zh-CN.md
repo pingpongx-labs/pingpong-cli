@@ -7,7 +7,7 @@
 - 发现 MCP 工具、查看 Schema、预览请求。
 - 使用带 DPoP 的 OAuth 登录，通过 `auth whoami` 查看本地身份信息。
 
-当前工具均为只读。默认 demo（沙箱），正式环境使用 `--env production`。
+当前工具均为只读。为使用统一入口，CLI 应固定连接生产 MCP（`--env production`），并在浏览器授权页选择沙箱或生产业务环境；CLI 仍兼容 demo 直连，但不要用 demo 入口启动跨环境授权流程。
 
 ## 安装
 
@@ -20,22 +20,15 @@ pingpong --help
 
 ## 快速开始
 
-使用默认 demo 地址登录：
+通过生产 MCP 入口登录，并在浏览器授权页选择业务环境：
 
 ```sh
-pingpong --env demo auth login
-pingpong --env demo auth whoami
-pingpong --env demo balances list --page_no 1 --page_size 1
-```
-
-如需连接管理员提供的其他沙箱地址，请在登录前覆盖 `PLATFORM_MCP_DEMO_URL`。
-
-生产环境单独配置并登录：
-
-```sh
-export PLATFORM_MCP_PRODUCTION_URL=https://mcp.pingpongx.com/mcp
 pingpong --env production auth login
+pingpong --env production auth whoami
+pingpong --env production balances list --page_no 1 --page_size 1
 ```
+
+`--env production` 选择 MCP/OAuth 入口；浏览器授权页的沙箱/生产选项决定业务授权环境。独立 demo MCP 排障可单独使用 `--env demo`，不要与统一入口的环境选择混用。
 
 `whoami` 只展示本地 token 的身份字段，不验签、不验证远端授权、不打印 token。CLI 登录与 Codex、ChatGPT 等直接 MCP 连接相互独立。
 
